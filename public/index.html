@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Typeflow — Typing Test</title>
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="/index.html">type<span>flow</span><i>.</i></a>
+        <nav class="main-nav" aria-label="Main navigation">
+          <a href="/index.html" class="active">Typing test</a>
+          <a href="/leaderboard.html">Leaderboard</a>
+        </nav>
+        <span class="status-pill">
+          <span class="status-dot" aria-hidden="true"></span>
+          Shared leaderboard
+        </span>
+      </div>
+    </header>
+
+    <main class="page">
+      <!-- Quiet intro; no external assets or symbolic imagery. -->
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow">Typing test</p>
+          <h1 id="hero-title">Find your <span>flow.</span></h1>
+          <p>
+            A quiet, focused space to practice speed and accuracy. Saved scores
+            appear on one shared leaderboard.
+          </p>
+        </div>
+        <div class="hero-chips" aria-label="Test details">
+          <span class="chip"><b>English</b> words</span>
+          <span class="chip"><b>15 / 30 / 60</b> seconds</span>
+          <span class="chip"><b>Shared</b> scores</span>
+        </div>
+      </section>
+
+      <!-- Timed typing test -->
+      <section class="card test-card" id="test-screen">
+        <div class="toolbar">
+          <div class="controls">
+            <div class="fixed-language">
+              <span class="control-label">Language</span>
+              <span class="language-badge">English</span>
+            </div>
+            <label class="control">
+              <span class="control-label">Duration</span>
+              <select id="duration" aria-label="Test duration">
+                <option value="15">15 seconds</option>
+                <option value="30" selected>30 seconds</option>
+                <option value="60">60 seconds</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="live-stats" aria-label="Live statistics">
+            <div class="stat">
+              <span class="stat-value" id="live-wpm">0</span>
+              <span class="stat-label">wpm</span>
+            </div>
+            <div class="stat">
+              <span class="stat-value" id="live-accuracy">100%</span>
+              <span class="stat-label">accuracy</span>
+            </div>
+            <div class="stat">
+              <span class="stat-value" id="timer">30</span>
+              <span class="stat-label">seconds</span>
+            </div>
+          </div>
+        </div>
+
+        <p class="helper">
+          Start typing to begin the timer. Use <kbd>Backspace</kbd> to correct a character.
+          After the test, press <kbd>Tab</kbd> then <kbd>Enter</kbd> to restart.
+        </p>
+
+        <div class="typing-area" id="typing-area" aria-label="Typing area">
+          <!-- Invisible input keeps mobile keyboards available and captures text input. -->
+          <input
+            id="typing-input"
+            class="hidden-input"
+            type="text"
+            autocomplete="off"
+            autocorrect="off"
+            autocapitalize="off"
+            spellcheck="false"
+            aria-label="Type the passage here"
+          />
+          <span class="typing-label" aria-hidden="true">Type here</span>
+          <div class="words" id="words"></div>
+          <div class="progress-track" aria-hidden="true">
+            <span class="progress-fill" id="progress-fill"></span>
+          </div>
+        </div>
+
+        <p class="error-message hidden" id="load-error" role="alert"></p>
+      </section>
+
+      <!-- Result screen, revealed when the timer ends -->
+      <section class="card result-card hidden" id="result-screen" aria-hidden="true">
+        <div class="result-heading">
+          <p class="eyebrow">Test complete</p>
+          <h1>Your results</h1>
+          <p class="result-meta" id="result-meta"></p>
+        </div>
+
+        <div class="result-grid">
+          <div class="result-stat result-stat-main">
+            <span id="result-wpm">0</span>
+            <small>wpm</small>
+          </div>
+          <div class="result-stat result-stat-accuracy" id="accuracy-stat">
+            <span id="result-accuracy">0%</span>
+            <small>accuracy</small>
+            <span class="meter-fill" aria-hidden="true"></span>
+          </div>
+          <div class="result-stat">
+            <span id="result-correct">0</span>
+            <small>correct chars</small>
+          </div>
+          <div class="result-stat">
+            <span id="result-incorrect">0</span>
+            <small>incorrect chars</small>
+          </div>
+        </div>
+
+        <div class="save-row">
+          <label class="control control-grow">
+            <span class="control-label">Nickname for the leaderboard</span>
+            <input
+              id="nickname"
+              type="text"
+              minlength="2"
+              maxlength="20"
+              placeholder="e.g. FastFingers"
+              autocomplete="nickname"
+            />
+          </label>
+          <button class="btn btn-primary" id="save-score" type="button">Save score</button>
+        </div>
+        <p class="save-status" id="save-status" role="status" aria-live="polite"></p>
+
+        <div class="result-actions">
+          <button class="btn btn-ghost" id="try-again" type="button">
+            Try again <span class="shortcut">Tab + Enter</span>
+          </button>
+          <a class="btn btn-link" href="/leaderboard.html">View leaderboard &rarr;</a>
+        </div>
+      </section>
+    </main>
+
+    <script src="/js/typing.js" defer></script>
+  </body>
+</html>

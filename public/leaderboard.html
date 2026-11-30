@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Typeflow — Leaderboard</title>
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="/index.html">type<span>flow</span><i>.</i></a>
+        <nav class="main-nav" aria-label="Main navigation">
+          <a href="/index.html">Typing test</a>
+          <a href="/leaderboard.html" class="active">Leaderboard</a>
+        </nav>
+        <span class="status-pill">
+          <span class="status-dot" aria-hidden="true"></span>
+          Shared leaderboard
+        </span>
+      </div>
+    </header>
+
+    <main class="page">
+      <section class="card">
+        <div class="leaderboard-heading">
+          <div>
+            <p class="eyebrow">All players</p>
+            <h1>Leaderboard</h1>
+            <p>Top 10 scores for each duration, sorted by WPM.</p>
+          </div>
+          <span class="shared-badge">Shared scores</span>
+        </div>
+
+        <div class="leaderboard-controls">
+          <label class="control">
+            <span class="control-label">Duration</span>
+            <select id="leaderboard-duration" aria-label="Filter by duration">
+              <option value="15">15 seconds</option>
+              <option value="30" selected>30 seconds</option>
+              <option value="60">60 seconds</option>
+            </select>
+          </label>
+        </div>
+
+        <p class="error-message hidden" id="leaderboard-error" role="alert"></p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">#</th>
+                <th scope="col">Nickname</th>
+                <th scope="col">WPM</th>
+                <th scope="col">Accuracy</th>
+                <th scope="col">Date</th>
+              </tr>
+            </thead>
+            <tbody id="leaderboard-body">
+              <tr><td colspan="5" class="empty-state">Loading scores…</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="leaderboard-footer">
+          Scores appear here after you save them at the end of a test.
+        </p>
+        <div class="result-actions">
+          <a class="btn btn-ghost" href="/index.html">&larr; Back to typing test</a>
+        </div>
+      </section>
+    </main>
+
+    <script src="/js/leaderboard.js" defer></script>
+  </body>
+</html>
